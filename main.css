@@ -1,0 +1,190 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+:root {
+  --PRIMARY-GREEN-500: hsl(158, 36%, 37%);
+  --PRIMARY-GREEN-700: hsl(158, 42%, 18%);
+
+  --NEUTRAL-BLACK: hsl(212, 21%, 14%);
+  --NEUTRAL-GREY: hsl(228, 12%, 48%);
+  --NEUTRAL-CREAM: hsl(30, 38%, 92%);
+  --NEUTRAL-WHITE: hsl(0, 0%, 100%);
+
+  --BODY-BG: var(--NEUTRAL-CREAM);
+  --PERFUME-CARD-BG: var(--NEUTRAL-WHITE);
+  --PERFUME-CARD-TAG: var(--NEUTRAL-GREY);
+  --PERFUME-CARD-HEADING: var(--NEUTRAL-BLACK);
+  --PERFUME-CARD-PARAGRAPH: var(--NEUTRAL-GREY);
+  --PERFUME-CARD-CURRENT-PRICE: var(--PRIMARY-GREEN-500);
+  --PERFUME-CARD-TOTAL-PRICE: var(--NEUTRAL-GREY);
+  --PERFUME-CARD-BUTTON-BG: var(--PRIMARY-GREEN-500);
+  --PERFUME-CARD-BUTTON-TEXT: var(--NEUTRAL-WHITE);
+  --PERFUME-CARD-BUTTON-HOVER: var(--PRIMARY-GREEN-700);
+  --PERFUME-CARD-BUTTON-FOCUS: var(--PRIMARY-GREEN-700);
+}
+
+body {
+  font-family: "Montserrat", sans-serif;
+  background-color: var(--BODY-BG);
+  min-height: 100vh;
+}
+
+main {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  background-color: var(--PERFUME-CARD-BG);
+  margin: 5rem 0.75rem 10rem 0.75rem;
+  border-radius: 10px;
+}
+
+.perfume-card-image {
+  width: 100%;
+  height: 100%;
+  border-radius: 10px 10px 0 0;
+}
+
+.perfume-card-container {
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.perfume-card-tag {
+  text-transform: uppercase;
+  letter-spacing: 4px;
+  font-size: 0.8rem;
+  color: var(--PERFUME-CARD-TAG);
+}
+
+.perfume-card-heading {
+  font-family: "Fraunces", serif;
+  color: var(--PERFUME-CARD-HEADING);
+  line-height: 1.1;
+  font-size: 2rem;
+}
+
+.perfume-card-paragraph {
+  color: var(--PERFUME-CARD-PARAGRAPH);
+  line-height: 1.4;
+  font-size: 0.9rem;
+  padding-right: 0.75rem;
+  font-weight: 500;
+}
+
+.perfume-card-prices {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.perfume-card-current-price {
+  font-family: "Fraunces", serif;
+  color: var(--PERFUME-CARD-CURRENT-PRICE);
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+.perfume-card-total-price {
+  color: var(--PERFUME-CARD-TOTAL-PRICE);
+  font-size: 0.85rem;
+  text-decoration: line-through;
+}
+
+.perfume-card-button {
+  font: inherit;
+  border: none;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+  background-color: var(--PERFUME-CARD-BUTTON-BG);
+  padding-block: 0.85rem;
+  border-radius: 10px;
+  width: 95%;
+}
+
+.perfume-card-button-text {
+  color: var(--PERFUME-CARD-BUTTON-TEXT);
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+
+.perfume-card-button:hover,
+.perfume-card-button:focus-visible {
+  background-color: var(--PERFUME-CARD-BUTTON-HOVER);
+  cursor: pointer;
+}
+
+.perfume-card-button:focus-visible {
+  outline: 2px solid var(--PERFUME-CARD-BUTTON-FOCUS);
+  outline-offset: 2px;
+}
+
+@media screen and (min-width: 48rem) {
+  body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  main {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: 40rem;
+  }
+
+  .perfume-card-image {
+    border-radius: 10px 0 0 10px;
+  }
+
+  .perfume-card-container {
+    height: 100%;
+    gap: 1.5rem;
+  }
+
+  .perfume-card-tag {
+    font-size: 0.9rem;
+  }
+
+  .perfume-card-heading {
+    font-size: 2.25rem;
+    padding-right: 0.2rem;
+    line-height: 1;
+  }
+
+  .perfume-card-paragraph {
+    font-size: 1rem;
+    line-height: 1.7;
+  }
+
+  .perfume-card-prices {
+    gap: 1.5rem;
+  }
+
+  .perfume-card-current-price {
+    font-size: 2.25rem;
+  }
+
+  .perfume-card-total-price {
+    font-size: 0.95rem;
+  }
+
+  .perfume-card-button {
+    padding-block: 1.2rem;
+  }
+
+  .perfume-card-button-text {
+    font-size: 0.95rem;
+  }
+}
